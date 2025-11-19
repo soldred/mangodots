@@ -1,0 +1,145 @@
+{
+  "modules-left": [
+    "ext/workspaces",
+    "custom/sep",
+    "dwl/window#layout",
+    "custom/sep",
+    "dwl/window#title"
+  ],
+  "modules-right": [
+    "tray",
+    "custom/sep",
+    "custom/asus",
+    "custom/sep",
+    "network",
+    "custom/sep",
+    "pulseaudio",
+    "custom/sep",
+    "battery",
+    "custom/sep",
+    // "cpu",
+    // "custom/sep",
+    // "memory",
+    // "custom/sep",
+    // "disk",
+    "clock",
+    "custom/sep",
+    "custom/notification"
+  ],
+  "custom/notification": {
+    "tooltip": true,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "󰂚 ",
+      "none": "󰂜 ",
+      "dnd-notification": "󰂛 ",
+      "dnd-none": "󰪑 ",
+      "inhibited-notification": "󰂛 ",
+      "inhibited-none": "󰪑 ",
+      "dnd-inhibited-notification": "󰂛 ",
+      "dnd-inhibited-none": "󰪑 "
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+  "clock": {
+    "format-alt": "{:%Y-%m-%d}",
+    "tooltip": false
+  },
+  "tray": {
+    "spacing": 10
+  },
+  "cpu": {
+    "format": "CPU: {usage}%",
+    "tooltip": true,
+    "tooltip-format": "{avg_frequency}"
+  },
+  "memory": {
+    "format": "Mem: {used}GiB",
+    "tooltip": true,
+    "tooltip-format": "{used}GiB / {total}GiB ({percentage}%)"
+  },
+  "disk": {
+    "interval": 60,
+    "path": "/",
+    "format": "Disk: {free}"
+  },
+  "battery": {
+    "states": {
+      "good": 95,
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "Bat: {capacity}%",
+    "format-charging": "Bat: {capacity}% ",
+    "format-plugged": "{capacity}% ",
+    "format-alt": "Bat {capacity}% {time}",
+    "format-time": "{H}:{M}"
+  },
+  "pulseaudio": {
+    "format": "{volume}% {icon} ",
+    "format-bluetooth": "{volume}% {icon}",
+    "format-muted": " ",
+    "format-icons": {
+      "headphone": "",
+      "phone": "",
+      "phone-muted": "",
+      "portable": "",
+      "car": "",
+      "default": [
+        "",
+        ""
+      ]
+    },
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-right": "pamixer -t",
+    "ignored-sinks": [
+      "Easy Effects Sink"
+    ]
+  },
+  "network": {
+    "format": "Online",
+    "format-wifi": "WiFi",
+    "format-disconnected": "Disconnected",
+    "tooltip": true,
+    "tooltip-format-wifi": "{essid} {frequency}GHz {signalStrength}% \nDown: {bandwidthDownBits}\nUp: {bandwidthUpBits}"
+  },
+  "ext/workspaces": {
+    "format": "{icon}",
+    "ignore-hidden": true,
+    "on-click": "activate",
+    "sort-by-id": true
+  },
+  "dwl/tags": {
+    "num-tags": 9
+  },
+  "dwl/window#layout": {
+    "format": "[{layout}]"
+  },
+  "dwl/window#title": {
+    "format": "{title}"
+  },
+  "custom/sep": {
+    "format": "|",
+    "tooltip": false,
+    "interval": 0
+  },
+  "custom/asus": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/mango/scripts/PowerProfileAsus.sh",
+    "on-click": "~/.config/mango/scripts/PowerProfileAsus.sh Next",
+    "interval": 3600,
+    "signal": 8, // IMPORTANT, because of pkill -SIGRTMIN+8
+    "format-icons": {
+      "quiet": "󰌪",
+      "balanced": "󰗑",
+      "performance": "󰓅"
+    }
+  }
+}
